@@ -1,0 +1,36 @@
+/* Custom Studio Fonts */
+@font-face {
+  font-family: "AaKuangPaiShouShu";
+  src: url("../fonts/AaKuangPaiShouShu.ttf") format("truetype");
+  font-display: swap;
+}
+@font-face {
+  font-family: "AaFengKuangYuanShiRen";
+  src: url("../fonts/AaFengKuangYuanShiRen.ttf") format("truetype");
+  font-display: swap;
+}
+@font-face {
+  font-family: "DuanNingMaoBiXiaoXingKai";
+  src: url("../fonts/DuanNingMaoBiXiaoXingKai.ttf") format("truetype");
+  font-display: swap;
+}
+@font-face {
+  font-family: "ANiceDay";
+  src: url("../fonts/ANiceDay.ttf") format("truetype");
+  font-display: swap;
+}
+@font-face {
+  font-family: "AvengeanceHeroic";
+  src: url("../fonts/AvengeanceHeroic.ttf") format("truetype");
+  font-display: swap;
+}
+@font-face {
+  font-family: "AvengeanceHeroicItalic";
+  src: url("../fonts/AvengeanceHeroicItalic.ttf") format("truetype");
+  font-display: swap;
+}
+@font-face {
+  font-family: "MonaRegular";
+  src: url("../fonts/MonaRegular.ttf") format("truetype");
+  font-display: swap;
+}

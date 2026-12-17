@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>动字工坊 - 剪辑师文字特效动画工作台</title>
+  <link rel="stylesheet" href="css/fonts.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <h1>动字工坊</h1>
+    </div>
+
+    <div class="topbar-center">
+      <label class="combo-label" for="comboSelect">快捷组合预设</label>
+      <select id="comboSelect" class="select-input">
+        <option value="custom">自定义组合</option>
+        <option value="guangdong-dong">门缝蹦入 + 天降挤飞（广东→广冬）</option>
+        <option value="crawl-party">拟人爬出 + 排队蹦跳 + 弹性飞出</option>
+        <option value="slot-pop">弹性飞入 + 老虎机替换 + 旋转飞出</option>
+        <option value="cyber-glitch">故障解码 + 故障替换 + 爆破飞散</option>
+        <option value="peek-jelly">拟人探头翻墙 + 果冻Q弹 + 拟人溜走</option>
+        <option value="cinema-fade">柔焦渐显 + 扫光流影 + 柔焦渐隐</option>
+        <option value="slice-impact">刀锋切割 + 高能震动 + 重力塌落</option>
+        <option value="stamp-hormozi">重锤盖章 + 逐字卡点 + 火箭升空</option>
+        <option value="magnet-blackhole">磁吸归位 + 零重力漂浮 + 黑洞吸入</option>
+        <option value="curtain-neon">舞台揭幕 + 霓虹频闪 + 拉链收起</option>
+      </select>
+    </div>
+
+    <div class="topbar-actions">
+      <button id="exportBtn" class="btn-primary" type="button">导出 MP4</button>
+    </div>
+  </header>
+
+  <main class="studio">
+    <aside class="panel panel-left" aria-label="动画效果库">
+      <div class="panel-head">
+        <h2>特效库</h2>
+        <span class="meta-count" id="totalAnimCount">26 种动画</span>
+      </div>
+
+      <div class="segmented" role="tablist" aria-label="动画阶段切换">
+        <button class="seg-btn active" data-tab="entrance" role="tab" aria-selected="true" type="button">入场</button>
+        <button class="seg-btn" data-tab="loop" role="tab" aria-selected="false" type="button">持续/替换</button>
+        <button class="seg-btn" data-tab="exit" role="tab" aria-selected="false" type="button">出场</button>
+      </div>
+
+      <p class="panel-hint" id="tabHint">单选一种入场方式，可与持续特效和出场特效自由组合。</p>
+      <div class="anim-list" id="animList"></div>
+
+      <div class="active-pipeline">
+        <div class="pipe-row"><span>入场</span><strong id="pipeIn">弹性飞入</strong></div>
+        <div class="pipe-row"><span>持续</span><strong id="pipeLoop">无</strong></div>
+        <div class="pipe-row"><span>出场</span><strong id="pipeOut">弹性飞出</strong></div>
+      </div>
+    </aside>
+
+    <section class="stage-area" aria-label="实时预览与时间轴">
+      <div class="stage-wrap">
+        <canvas id="previewCanvas" width="1280" height="720"></canvas>
+      </div>
+
+      <div class="timeline-bar">
+        <div class="transport">
+          <button id="playBtn" class="btn-ghost" type="button">暂停</button>
+          <button id="replayBtn" class="btn-ghost" type="button">重播</button>
+          <label class="check-inline">
+            <input type="checkbox" id="loopCheck" checked /> 循环
+          </label>
+        </div>
+
+        <div class="scrubber-wrap">
+          <div class="stage-track" id="stageTrack">
+            <div class="seg-in" id="trackIn"></div>
+            <div class="seg-hold" id="trackHold"></div>
+            <div class="seg-out" id="trackOut"></div>
+          </div>
+          <input id="timeScrubber" type="range" min="0" max="3.2" step="0.01" value="0" aria-label="时间轴进度" />
+        </div>
+
+        <div class="timecode" id="timecode">0.00s / 3.20s</div>
+      </div>
+    </section>
+
+    <aside class="panel panel-right" aria-label="参数与抠像设置">
+      <div class="inspector-section">
+        <h2>文字与排版</h2>
+        <div class="field">
+          <label for="mainText">主文字</label>
+          <input id="mainText" class="text-input" type="text" value="剪辑师效率起飞" maxlength="32" />
+        </div>
+        <div class="field">
+          <label for="replaceText">替换文字（用于文字替换特效）</label>
+          <input id="replaceText" class="text-input" type="text" value="一键导出高清MP4" maxlength="32" />
+        </div>
+        <div class="field-grid-2">
+          <div class="field">
+            <label for="fontFamily">字体 <span id="fontLoadHint" class="meta-count"></span></label>
+            <select id="fontFamily" class="select-input">
+              <optgroup label="特色中文字体">
+                <option value='"AaKuangPaiShouShu", "Microsoft YaHei", sans-serif'>Aa狂派手书（综艺手书）</option>
+                <option value='"AaFengKuangYuanShiRen", "Microsoft YaHei", sans-serif'>Aa疯狂原始人（趣味粗犷）</option>
+                <option value='"DuanNingMaoBiXiaoXingKai", "KaiTi", serif'>段宁毛笔小行楷（书法行楷）</option>
+              </optgroup>
+              <optgroup label="特色英文字体">
+                <option value='"AvengeanceHeroic", Impact, sans-serif'>Avengeance 英雄粗体（英）</option>
+                <option value='"AvengeanceHeroicItalic", Impact, sans-serif'>Avengeance 英雄斜体（英）</option>
+                <option value='"ANiceDay", "Microsoft YaHei", sans-serif'>A Nice Day 俏皮体（英）</option>
+                <option value='"MonaRegular", "Microsoft YaHei", sans-serif'>Mona 趣味体（英）</option>
+              </optgroup>
+              <optgroup label="系统默认字体">
+                <option value='"Microsoft YaHei", "PingFang SC", sans-serif' selected>微软雅黑</option>
+                <option value='"SimHei", "Heiti SC", sans-serif'>经典黑体</option>
+                <option value='"KaiTi", "STKaiti", serif'>楷体</option>
+                <option value='"SimSun", "Songti SC", serif'>宋体</option>
+                <option value='Impact, "Arial Black", "Microsoft YaHei", sans-serif'>力量粗体</option>
+              </optgroup>
+            </select>
+          </div>
+          <div class="field">
+            <label for="fontWeight">字重</label>
+            <select id="fontWeight" class="select-input">
+              <option value="900">特粗 900</option>
+              <option value="700" selected>粗体 700</option>
+              <option value="500">常规 500</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label class="btn-ghost" for="customFontFile" style="text-align:center;cursor:pointer;">导入本地字体 (.ttf / .otf / .woff2)</label>
+          <input id="customFontFile" type="file" accept=".ttf,.otf,.woff,.woff2" hidden />
+        </div>
+        <div class="slider-row">
+          <label for="fontSize">字号</label>
+          <input id="fontSize" type="range" min="36" max="200" step="2" value="108" />
+          <span class="val" id="fontSizeVal">108px</span>
+        </div>
+        <div class="slider-row">
+          <label for="letterSpacing">字距</label>
+          <input id="letterSpacing" type="range" min="-10" max="48" step="1" value="6" />
+          <span class="val" id="letterSpacingVal">6px</span>
+        </div>
+      </div>
+
+      <div class="inspector-section">
+        <h2>后期抠像与配色</h2>
+        <div class="keying-presets" role="group" aria-label="抠像背景预设">
+          <button class="swatch-btn" data-bg="#00ff00" data-fg="#ffffff" type="button" title="绿幕抠像">
+            <span class="dot" style="background:#00ff00"></span>绿幕
+          </button>
+          <button class="swatch-btn" data-bg="#0000ff" data-fg="#ffffff" type="button" title="蓝幕抠像">
+            <span class="dot" style="background:#0000ff"></span>蓝幕
+          </button>
+          <button class="swatch-btn" data-bg="#000000" data-fg="#ffffff" type="button" title="纯黑滤色抠像">
+            <span class="dot" style="background:#000000"></span>纯黑
+          </button>
+          <button class="swatch-btn" data-bg="#ffffff" data-fg="#111317" type="button" title="纯白正片叠底">
+            <span class="dot" style="background:#ffffff"></span>纯白
+          </button>
+        </div>
+        <div class="field-grid-3">
+          <div class="field">
+            <label for="bgColor">背景色</label>
+            <input id="bgColor" class="color-input" type="color" value="#00ff00" />
+          </div>
+          <div class="field">
+            <label for="textColor">文字色</label>
+            <input id="textColor" class="color-input" type="color" value="#ffffff" />
+          </div>
+          <div class="field">
+            <label for="strokeColor">描边色</label>
+            <input id="strokeColor" class="color-input" type="color" value="#111317" />
+          </div>
+        </div>
+        <div class="slider-row">
+          <label for="strokeWidth">描边粗细</label>
+          <input id="strokeWidth" type="range" min="0" max="14" step="1" value="4" />
+          <span class="val" id="strokeWidthVal">4px</span>
+        </div>
+        <div class="slider-row">
+          <label for="shadowBlur">文字投影</label>
+          <input id="shadowBlur" type="range" min="0" max="32" step="1" value="0" />
+          <span class="val" id="shadowBlurVal">0px</span>
+        </div>
+      </div>
+
+      <div class="inspector-section">
+        <h2>运动与时间参数</h2>
+        <div class="field">
+          <label for="direction">飞入/飞出方向</label>
+          <select id="direction" class="select-input">
+            <option value="bottom">自下而上</option>
+            <option value="top">自上而下</option>
+            <option value="left">自左向右</option>
+            <option value="right">自右向左</option>
+          </select>
+        </div>
+        <div class="slider-row">
+          <label for="inDur">入场时长</label>
+          <input id="inDur" type="range" min="0.2" max="3.0" step="0.1" value="1.0" />
+          <span class="val" id="inDurVal">1.0s</span>
+        </div>
+        <div class="slider-row">
+          <label for="holdDur">停留时长</label>
+          <input id="holdDur" type="range" min="0.3" max="5.0" step="0.1" value="1.6" />
+          <span class="val" id="holdDurVal">1.6s</span>
+        </div>
+        <div class="slider-row">
+          <label for="outDur">出场时长</label>
+          <input id="outDur" type="range" min="0.2" max="3.0" step="0.1" value="0.9" />
+          <span class="val" id="outDurVal">0.9s</span>
+        </div>
+        <div class="slider-row">
+          <label for="intensity">动作幅度</label>
+          <input id="intensity" type="range" min="0.3" max="2.2" step="0.05" value="1.0" />
+          <span class="val" id="intensityVal">1.00</span>
+        </div>
+        <div class="slider-row">
+          <label for="elastic">弹性强度</label>
+          <input id="elastic" type="range" min="0.4" max="2.0" step="0.05" value="1.0" />
+          <span class="val" id="elasticVal">1.00</span>
+        </div>
+        <div class="slider-row">
+          <label for="stagger">逐字错峰</label>
+          <input id="stagger" type="range" min="0" max="0.72" step="0.02" value="0.36" />
+          <span class="val" id="staggerVal">36%</span>
+        </div>
+        <div class="slider-row">
+          <label for="speed">循环速度</label>
+          <input id="speed" type="range" min="0.3" max="2.5" step="0.05" value="1.0" />
+          <span class="val" id="speedVal">1.00x</span>
+        </div>
+      </div>
+
+      <div class="inspector-section">
+        <h2>导出视频规格</h2>
+        <div class="field-grid-2">
+          <div class="field">
+            <label for="resolution">画幅分辨率</label>
+            <select id="resolution" class="select-input">
+              <option value="1920x1080">1920×1080 (16:9)</option>
+              <option value="1080x1920">1080×1920 (9:16 竖屏)</option>
+              <option value="1080x1080">1080×1080 (1:1)</option>
+              <option value="1280x720" selected>1280×720 (HD 16:9)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="fps">帧率</label>
+            <select id="fps" class="select-input">
+              <option value="30" selected>30 fps</option>
+              <option value="60">60 fps</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <div class="modal-backdrop" id="exportModal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="exportTitle">
+      <h3 id="exportTitle">正在逐帧渲染 MP4</h3>
+      <p id="exportStatus">准备 H.264 编码器...</p>
+      <div class="progress-track"><div class="progress-fill" id="exportBar"></div></div>
+    </div>
+  </div>
+
+  <script src="lib/mp4-muxer.min.js"></script>
+  <script src="js/easings.js?v=2"></script>
+  <script src="js/anim-entrance.js?v=2"></script>
+  <script src="js/anim-loop.js?v=2"></script>
+  <script src="js/anim-exit.js?v=2"></script>
+  <script src="js/engine.js?v=2"></script>
+  <script src="js/exporter.js?v=2"></script>
+  <script src="js/app.js?v=2"></script>
+</body>
+</html>
