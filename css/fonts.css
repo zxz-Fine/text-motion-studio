@@ -6,7 +6,7 @@
 }
 @font-face {
   font-family: "AaFengKuangYuanShiRen";
-  src: url("../fonts/AaFengKuangYuanShiRen.woff") format("woff");
+  src: url("../fonts/AaFengKuangYuanShiRen.woff?v=3") format("woff");
   font-display: swap;
 }
 @font-face {

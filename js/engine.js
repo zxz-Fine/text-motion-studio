@@ -31,16 +31,48 @@ window.TextAnim.Engine = (() => {
     });
   };
 
+  const glyphCache = new Map();
+  let fontGen = 0;
+
+  const clearGlyphCache = () => {
+    glyphCache.clear();
+    fontGen++;
+  };
+
+  const getGlyphSprite = (char, cfg, colorOverride) => {
+    const sw = colorOverride ? 0 : cfg.strokeWidth;
+    const fill = colorOverride || cfg.textColor;
+    const key = `${fontGen}|${char}|${cfg.fontWeight}|${cfg.fontSize}|${cfg.fontFamily}|${fill}|${sw}|${cfg.strokeColor}`;
+    let entry = glyphCache.get(key);
+    if (entry) return entry;
+
+    if (glyphCache.size > 160) glyphCache.clear();
+    const size = Math.ceil(cfg.fontSize * 2.4 + sw * 4);
+    const half = size / 2;
+    const c = document.createElement('canvas');
+    c.width = size;
+    c.height = size;
+    const g = c.getContext('2d');
+    g.font = `${cfg.fontWeight} ${cfg.fontSize}px ${cfg.fontFamily}`;
+    g.textAlign = 'center';
+    g.textBaseline = 'middle';
+    if (sw > 0) {
+      g.lineJoin = 'round';
+      g.lineWidth = sw * 2;
+      g.strokeStyle = cfg.strokeColor;
+      g.strokeText(char, half, half);
+    }
+    g.fillStyle = fill;
+    g.fillText(char, half, half);
+    entry = { canvas: c, half };
+    glyphCache.set(key, entry);
+    return entry;
+  };
+
   const drawGlyph = (ctx, char, cfg, colorOverride) => {
     if (!char) return;
-    if (cfg.strokeWidth > 0 && !colorOverride) {
-      ctx.lineJoin = 'round';
-      ctx.lineWidth = cfg.strokeWidth * 2;
-      ctx.strokeStyle = cfg.strokeColor;
-      ctx.strokeText(char, 0, 0);
-    }
-    ctx.fillStyle = colorOverride || cfg.textColor;
-    ctx.fillText(char, 0, 0);
+    const sp = getGlyphSprite(char, cfg, colorOverride);
+    ctx.drawImage(sp.canvas, -sp.half, -sp.half);
   };
 
   const renderChar = (ctx, st, cx, cy, cfg) => {
@@ -192,5 +224,5 @@ window.TextAnim.Engine = (() => {
     ctx.restore();
   };
 
-  return { renderFrame };
+  return { renderFrame, clearGlyphCache };
 })();

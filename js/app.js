@@ -224,12 +224,14 @@
   bindVal('replaceText', (v) => { state.cfg.replaceText = v; });
   bindVal('fontFamily', async (v) => {
     state.cfg.fontFamily = v;
+    window.TextAnim.Engine.clearGlyphCache();
     const hint = $('fontLoadHint');
     if (document.fonts && document.fonts.load) {
       if (hint) hint.textContent = '加载中...';
       try {
         await document.fonts.load(`${state.cfg.fontWeight} ${state.cfg.fontSize}px ${v}`, state.cfg.text || 'Aa文字');
       } catch (_) {}
+      window.TextAnim.Engine.clearGlyphCache();
       if (hint) hint.textContent = '';
     }
   });
@@ -253,6 +255,7 @@
       $('fontFamily').prepend(opt);
       $('fontFamily').value = opt.value;
       state.cfg.fontFamily = opt.value;
+      window.TextAnim.Engine.clearGlyphCache();
     } catch (err) {
       alert(`字体导入失败：${err.message || err}`);
     } finally {
