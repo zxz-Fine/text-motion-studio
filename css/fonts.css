@@ -1,12 +1,12 @@
 /* Custom Studio Fonts */
 @font-face {
   font-family: "AaKuangPaiShouShu";
-  src: url("../fonts/AaKuangPaiShouShu.ttf") format("truetype");
+  src: url("../fonts/AaKuangPaiShouShu.woff") format("woff");
   font-display: swap;
 }
 @font-face {
   font-family: "AaFengKuangYuanShiRen";
-  src: url("../fonts/AaFengKuangYuanShiRen.ttf") format("truetype");
+  src: url("../fonts/AaFengKuangYuanShiRen.woff") format("woff");
   font-display: swap;
 }
 @font-face {
